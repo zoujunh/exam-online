@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "type": "SINGLE",
+      "content": "Vue 3 中，推荐使用的状态管理库是？",
+      "options": ["A. Vuex", "B. Pinia", "C. Redux", "D. MobX"],
+      "answer": "B. Pinia",
+      "score": 5,
+      "analysis": "Vue 3 官方推荐使用 Pinia 作为新一代状态管理库，它是 Vuex 的替代品，API 更简洁且支持 TypeScript。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "以下哪个是 Vue 3 新增的用于组合式 API 的入口函数？",
+      "options": ["A. created()", "B. beforeMount()", "C. setup()", "D. mounted()"],
+      "answer": "C. setup()",
+      "score": 5,
+      "analysis": "setup() 是 Vue 3 新增的组合式 API 入口函数，在 beforeCreate 之前执行，this 指向 undefined。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Vue 中实现双向数据绑定的指令是？",
+      "options": ["A. v-bind", "B. v-model", "C. v-on", "D. v-show"],
+      "answer": "B. v-model",
+      "score": 5,
+      "analysis": "v-model 是双向绑定指令，用于在表单元素和数据之间建立双向绑定关系。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "在 Vue Router 中，用于声明式导航的组件是？",
+      "options": ["A. <a>", "B. <router-link>", "C. <navigator>", "D. <route>"],
+      "answer": "B. <router-link>",
+      "score": 5,
+      "analysis": "<router-link> 用于创建导航链接，<router-view> 用于展示路由对应的组件。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "以下哪个生命周期钩子在组件被销毁前调用？",
+      "options": ["A. beforeCreate", "B. created", "C. beforeMount", "D. beforeUnmount"],
+      "answer": "D. beforeUnmount",
+      "score": 5,
+      "analysis": "Vue 3 中组件卸载前调用 beforeUnmount，卸载后调用 unmounted。注意 Vue 2 中对应的是 beforeDestroy 和 destroyed。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Vue 3 的响应式系统中，以下哪个能正确实现深度响应式？",
+      "options": ["A. reactive()", "B. ref() 单层值", "C. 普通对象赋值", "D. JSON.parse()"],
+      "answer": "A. reactive()",
+      "score": 5,
+      "analysis": "reactive() 会将对象深度转换为 Proxy，实现深度响应式；ref() 对于对象需要配合 toRef 使用才能保持响应式。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Element Plus 中，用于表单验证的组件是？",
+      "options": ["A. el-form", "B. el-table", "C. el-dialog", "D. el-tree"],
+      "answer": "A. el-form",
+      "score": 5,
+      "analysis": "el-form 配合 el-form-item 使用，通过 rules 属性定义验证规则实现表单验证。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Vite 相比 webpack 的主要优势是？",
+      "options": ["A. 支持更多插件", "B. 开发环境基于 ESM 秒级启动和热更新", "C. 更好的 Tree Shaking", "D. 更完善的生态"],
+      "answer": "B. 开发环境基于 ESM 秒级启动和热更新",
+      "score": 5,
+      "analysis": "Vite 利用浏览器原生 ES Module 实现按需编译，开发启动速度极快，而 webpack 需要打包整个项目。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "在 Pinia 中，哪个方法用于定义存储？",
+      "options": ["A. createStore", "B. defineStore", "C. useStore", "D. registerStore"],
+      "answer": "B. defineStore",
+      "score": 5,
+      "analysis": "Pinia 使用 defineStore() 函数来定义 store，是创建 store 的唯一入口。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Vue 中使用 v-for 时，以下哪个属性用于指定每项的唯一标识？",
+      "options": ["A. id", "B. key", "C. index", "D. name"],
+      "answer": "B. key",
+      "score": 5,
+      "analysis": "v-for 需要绑定 key 属性来给每个节点一个唯一标识，以优化渲染性能和正确更新列表。"
+    },
+    {
+      "type": "SUBJECTIVE",
+      "content": "请说明 Vue 3 组合式 API（Composition API）的优势，以及在什么场景下使用它比选项式 API 更有优势？",
+      "options": [],
+      "answer": "组合式 API 的优势：1）更好的逻辑复用，通过 composable 函数跨组件共享逻辑，无需 mixins；2）代码组织更灵活，相关逻辑可以放在一起而非分散在 data/methods/computed/watch 中；3）更好的 TypeScript 支持；4）更好的代码压缩率（变量名更短）。适用场景：大型复杂组件中逻辑复杂时；多个组件需要复用相同逻辑时；使用 TypeScript 开发时。",
+      "score": 15,
+      "analysis": "组合式 API 是 Vue 3 的核心特性，适合中大型项目，能显著提升代码可维护性。"
+    },
+    {
+      "type": "SUBJECTIVE",
+      "content": "请解释 Vue 响应式原理，说明 Vue 2 和 Vue 3 在响应式实现上的主要区别。",
+      "options": [],
+      "answer": "Vue 2 通过 Object.defineProperty 实现响应式，对象属性需要通过 getter/setter 追踪变化，但无法检测到对象属性的添加和删除，且数组需要通过重写数组方法来实现响应式。Vue 3 通过 Proxy 代理整个对象，可以检测到任意属性的添加、删除和修改，性能更好。Vue 3 的响应式系统是懒执行的，只有当访问属性时才进行依赖收集，配合调度器实现异步批量更新。",
+      "score": 15,
+      "analysis": "Proxy 是 ES6 新特性，Vue 3 全面使用 Proxy 替代了 Object.defineProperty，解决了 Vue 2 响应式的多个痛点。"
+    }
+  ]
+}

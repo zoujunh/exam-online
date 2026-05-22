@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "type": "SINGLE",
+      "content": "Java 中以下哪个关键字用于定义一个类？",
+      "options": ["A. interface", "B. class", "C. abstract", "D. enum"],
+      "answer": "B. class",
+      "score": 5,
+      "analysis": "class 是 Java 中用于定义类的关键字。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "下列哪个集合接口是有序且允许重复的？",
+      "options": ["A. Set", "B. List", "C. Map", "D. Collection"],
+      "answer": "B. List",
+      "score": 5,
+      "analysis": "List 接口的特点是有序、可重复；Set 是无序、不重复。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "在 Java 中，以下哪个修饰符表示方法不能被重写？",
+      "options": ["A. static", "B. final", "C. abstract", "D. synchronized"],
+      "answer": "B. final",
+      "score": 5,
+      "analysis": "final 修饰的方法不能被子类重写；static 方法不能被重写但可以被隐藏。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "HashMap 的默认初始容量是？",
+      "options": ["A. 8", "B. 16", "C. 32", "D. 64"],
+      "answer": "B. 16",
+      "score": 5,
+      "analysis": "HashMap 的默认初始容量是 16，负载因子默认是 0.75。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "以下哪个关键字用于在异常处理中确保资源被关闭？",
+      "options": ["A. finally", "B. finalize", "C. try-with-resources", "D. throws"],
+      "answer": "C. try-with-resources",
+      "score": 5,
+      "analysis": "try-with-resources 是 JDK 7 引入的语法，能自动关闭实现 AutoCloseable 的资源。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Java 中的 String 类是否可以被继承？",
+      "options": ["A. 可以", "B. 不可以", "C. 仅在 JDK 9 之后可以", "D. 需要在 JVM 配置中开启"],
+      "answer": "B. 不可以",
+      "score": 5,
+      "analysis": "String 类被 final 修饰，所以不能被继承。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "以下哪种方式可以创建线程？",
+      "options": ["A. 继承 Thread 类并重写 run 方法", "B. 实现 Runnable 接口", "C. 实现 Callable 接口配合 FutureTask", "D. 以上都可以"],
+      "answer": "D. 以上都可以",
+      "score": 5,
+      "analysis": "Java 中有三种创建线程的方式：继承 Thread、实现 Runnable、实现 Callable。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "Spring Boot 中，默认的配置文件名称是？",
+      "options": ["A. application.properties", "B. application.yml", "C. bootstrap.yml", "D. A 或 B 都对"],
+      "answer": "D. A 或 B 都对",
+      "score": 5,
+      "analysis": "Spring Boot 会同时加载 application.properties 和 application.yml，两者可以共存。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "以下哪个注解用于将一个类标记为 Spring 的组件？",
+      "options": ["A. @Controller", "B. @Service", "C. @Repository", "D. 以上都是"],
+      "answer": "D. 以上都是",
+      "score": 5,
+      "analysis": "@Controller、@Service、@Repository 都是 @Component 的特殊化形式，功能相同但语义不同。"
+    },
+    {
+      "type": "SINGLE",
+      "content": "JVM 垃圾回收算法中，哪种算法会产生内存碎片？",
+      "options": ["A. 标记-清除（Mark-Sweep）", "B. 复制（Copying）", "C. 标记-整理（Mark-Compact）", "D. 分代收集（Generational）"],
+      "answer": "A. 标记-清除（Mark-Sweep）",
+      "score": 5,
+      "analysis": "标记-清除算法在清除被回收对象后会产生不连续的内存空间，即内存碎片。复制算法通过将存活对象复制到另一半空间来避免碎片，但浪费一半空间。"
+    },
+    {
+      "type": "SUBJECTIVE",
+      "content": "请简述 Spring Boot 的自动配置原理。",
+      "options": [],
+      "answer": "Spring Boot 通过 @SpringBootApplication 注解中的 @EnableAutoConfiguration 启用自动配置。它从 classpath 中的 META-INF/spring.factories 或 spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 文件中读取候选配置类，通过条件注解（如 @ConditionalOnClass、@ConditionalOnBean 等）筛选出满足条件的配置类并注册为 Spring Bean，从而实现零配置或极少配置即可运行应用。",
+      "score": 15,
+      "analysis": "自动配置的核心是 Spring Boot Starter 和条件注解，它根据 classpath 中存在的类和环境条件自动决定是否启用某些功能。"
+    },
+    {
+      "type": "SUBJECTIVE",
+      "content": "请说明 synchronized 和 ReentrantLock 的区别，以及各自适用场景。",
+      "options": [],
+      "answer": "synchronized 是 Java 关键字，由 JVM 实现，自动释放锁，支持锁粗化、偏向锁等优化，但不能中断等待锁的线程。ReentrantLock 是 JDK 5 提供的 API，是显式锁，需要手动加锁解锁，支持 tryLock 等待超时、可中断锁、公平锁等功能。适用场景：简单同步用 synchronized；需要高级特性（超时、中断、公平）用 ReentrantLock。",
+      "score": 15,
+      "analysis": "两者都是可重入锁，ReentrantLock 提供了更高的灵活性，但增加了编码复杂度。"
+    }
+  ]
+}

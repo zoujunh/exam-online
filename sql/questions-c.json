@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {"type":"SINGLE","content":"C 语言中，以下哪个运算符用于取地址？","options":["A. *","B. &","C. ->","D. ."],"answer":"B. &","score":5,"analysis":"& 是取地址运算符，* 是指针解引用运算符。","category":"4"},
+    {"type":"SINGLE","content":"以下哪个头文件包含了 printf 和 scanf 的声明？","options":["A. <stdlib.h>","B. <stdio.h>","C. <string.h>","D. <math.h>"],"answer":"B. <stdio.h>","score":5,"analysis":"printf 和 scanf 是标准输入输出函数，声明在 <stdio.h> 中。","category":"4"},
+    {"type":"SINGLE","content":"C 语言中，sizeof(int) 在 32 位系统上的值通常是？","options":["A. 2","B. 4","C. 8","D. 16"],"answer":"B. 4","score":5,"analysis":"在 32 位系统上 int 通常占 4 字节，注意 16 位系统上 int 为 2 字节。","category":"4"},
+    {"type":"SINGLE","content":"以下哪个关键字用于定义常量？","options":["A. const","B. static","C. volatile","D. register"],"answer":"A. const","score":5,"analysis":"const 修饰的变量是只读的，不能被修改。","category":"4"},
+    {"type":"SINGLE","content":"C 语言中，字符串 \"hello\" 在内存中占几个字节？","options":["A. 5","B. 6","C. 7","D. 8"],"answer":"B. 6","score":5,"analysis":"字符串 \"hello\" 有 5 个字符，加上结尾的 \\0 共 6 个字节。","category":"4"},
+    {"type":"SINGLE","content":"以下哪种方式能正确声明一个指向 int 的指针？","options":["A. int ptr;","B. int *ptr;","C. ptr int*;","D. int& ptr;"],"answer":"B. int *ptr;","score":5,"analysis":"int *ptr 声明了一个指向 int 类型的指针变量。","category":"4"},
+    {"type":"SINGLE","content":"C 语言中，break 语句的作用是？","options":["A. 结束整个程序","B. 跳出当前循环或 switch","C. 跳过本次循环剩余语句","D. 终止所有循环"],"answer":"B. 跳出当前循环或 switch","score":5,"analysis":"break 用于跳出当前所在的循环或 switch 语句，continue 用于跳过本次循环剩余部分。","category":"4"},
+    {"type":"SINGLE","content":"以下哪个是合法的 C 语言数组定义？","options":["A. int arr[];","B. int arr[5];","C. int arr[] = {1,2,3};","D. B 和 C 都对"],"answer":"D. B 和 C 都对","score":5,"analysis":"int arr[5] 定义固定大小数组，int arr[] = {1,2,3} 根据初始化列表自动推断大小。","category":"4"},
+    {"type":"SINGLE","content":"C 语言中，以下哪个预处理指令用于包含头文件？","options":["A. #define","B. #include","C. #ifdef","D. #pragma"],"answer":"B. #include","score":5,"analysis":"#include 用于将指定的头文件内容包含到当前文件中。","category":"4"},
+    {"type":"SINGLE","content":"C 语言中 free() 函数的作用是？","options":["A. 释放变量内存","B. 释放动态分配的内存","C. 清空数组","D. 释放栈内存"],"answer":"B. 释放动态分配的内存","score":5,"analysis":"free() 用于释放通过 malloc/calloc/realloc 分配的内存。","category":"4"},
+    {"type":"SUBJECTIVE","content":"请解释 C 语言中指针和数组的关系，并说明 arr 和 &arr 的区别。","options":[],"answer":"数组名 arr 在多数表达式中被隐式转换为指向数组首元素的指针，即 arr 等价于 &arr[0]。而 &arr 取的是整个数组的地址，虽然值上与 &arr[0] 相同，但类型不同——arr 的类型是 int*，&arr 的类型是 int(*)[n]。当 arr 作为 sizeof 的操作数或取地址 &arr 时，数组名不转换为指针。","score":15,"analysis":"核心概念：数组名在隐式转换中等价于指向首元素的指针，但取地址 &arr 得到的是整个数组的指针，指针类型和步长都不同。","category":"4"},
+    {"type":"SUBJECTIVE","content":"请说明 C 语言中 static 关键字在不同位置的三种作用。","options":[],"answer":"（1）修饰局部变量：static 局部变量的生命周期延长至整个程序运行期间，但作用域不变，初始化只执行一次。（2）修饰全局变量/函数：static 全局变量或函数的作用域被限制在声明它的文件内，其他文件无法通过 extern 访问，实现了信息隐藏。（3）在函数内部修饰静态变量，即使函数被多次调用，静态变量也只初始化一次，并保留上一次的值。","score":15,"analysis":"static 在不同位置含义不同：控制生命周期、控制可见性、保持持久状态。","category":"4"}
+  ]
+}
